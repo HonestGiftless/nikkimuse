@@ -71,6 +71,12 @@ async def search_telegram(query):
     if not telegram_enabled():
         return []
 
+    try:
+        client = await get_telegram()
+    except Exception as error:
+        print("Telegram unavailable:", error)
+        return []
+
     client = await get_telegram()
     sources = [
         x.strip().lstrip("@")
