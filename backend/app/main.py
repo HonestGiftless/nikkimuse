@@ -23,11 +23,13 @@ telegram_lock = asyncio.Lock()
 
 
 def telegram_enabled():
-    return bool(
-        os.getenv("TELEGRAM_API_ID")
-        and os.getenv("TELEGRAM_API_HASH")
-        and os.getenv("TELEGRAM_SOURCES")
-    )
+    required = [
+        "TELEGRAM_API_ID",
+        "TELEGRAM_API_HASH",
+        "TELEGRAM_SOURCES",
+    ]
+
+    return all(os.getenv(key) for key in required)
 
 
 async def get_telegram():
