@@ -3,6 +3,7 @@ import os
 import asyncio
 import httpx
 
+from typing import Optional
 from dotenv import load_dotenv
 from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
