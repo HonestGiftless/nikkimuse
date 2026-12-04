@@ -207,7 +207,7 @@ async def search(q: str = Query(min_length=1, max_length=160)):
 async def lyrics(
     track_name: str,
     artist_name: str = "",
-    duration: int | None = None,
+    duration: Optional[int] = None,
 ):
     params = {
         "track_name": track_name,
